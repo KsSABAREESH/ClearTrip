@@ -1,0 +1,59 @@
+<div class="w-full bg-[rgb(247,250,255)] py-4 flex justify-center">
+  <div class="flex gap-8 text-sm font-medium">
+    <!-- Flights -->
+    <button
+      (click)="select('flights')"
+      [ngClass]="
+        selected === 'flights'
+          ? 'border border-gray-300 rounded-full px-4 py-2 bg-white'
+          : 'px-4 py-2 rounded-full'
+      "
+      class="flex items-center gap-2 transition"
+    >
+      <span class="material-icons text-black">flight</span>
+      Flights
+    </button>
+
+    <!-- Hotels -->
+    <button
+      (click)="select('hotels')"
+      [ngClass]="
+        selected === 'hotels'
+          ? 'border border-gray-300 rounded-full px-4 py-2 bg-white'
+          : 'px-4 py-2 rounded-full'
+      "
+      class="flex items-center gap-2 transition"
+    >
+      <span class="material-icons text-black">hotel</span>
+      Hotels
+    </button>
+
+    <!-- Buses -->
+    <button
+      (click)="select('buses')"
+      [ngClass]="
+        selected === 'buses'
+          ? 'border border-gray-300 rounded-full px-4 py-2 bg-white'
+          : 'px-4 py-2 rounded-full'
+      "
+      class="flex items-center gap-2 transition"
+    >
+      <span class="material-icons text-black">directions_bus</span>
+      Buses
+    </button>
+
+    <!-- Holidays -->
+    <button
+      (click)="select('holidays')"
+      [ngClass]="
+        selected === 'holidays'
+          ? 'border border-gray-300 rounded-full px-4 py-2 bg-white'
+          : 'px-4 py-2 rounded-full'
+      "
+      class="flex items-center gap-2 transition"
+    >
+      <span class="material-icons text-black">beach_access</span>
+      Holidays
+    </button>
+  </div>
+</div>

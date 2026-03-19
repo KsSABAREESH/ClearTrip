@@ -1,0 +1,300 @@
+<div class="w-[70%] mt-8">
+  <div class="mb-6">
+    <h2 class="text-3xl font-semibold">Search flights</h2>
+    <p class="text-black text-md">Enjoy hassle free flight ticket bookings at lowest airfare</p>
+  </div>
+
+  <div class="bg-white shadow-xs rounded-xl p-6 border border-gray-200 space-y-6">
+    <div class="flex items-center justify-between">
+      <div class="flex gap-6 items-center">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input
+            type="radio"
+            name="trip"
+            value="oneway"
+            [checked]="tripType === 'oneway'"
+            (change)="onTripTypeChange('oneway')"
+          />
+          One Way
+        </label>
+
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input
+            type="radio"
+            name="trip"
+            value="round"
+            [(ngModel)]="tripType"
+            class="accent-black"
+          />
+          Round Trip
+        </label>
+
+        <div class="border-l h-6 border-gray-300"></div>
+
+        <div class="relative">
+          <button (click)="toggleDropdown($event)" class="flex items-center gap-2 text-sm">
+            <span class="material-icons text-lg">person</span>
+            {{ passengerSummary() }}
+            <span class="material-icons text-gray-600 text-lg"> keyboard_arrow_down </span>
+          </button>
+
+          <div
+            *ngIf="dropdownOpen"
+            (click)="$event.stopPropagation()"
+            class="absolute left-0 mt-2 w-80 bg-white rounded-xl shadow-xl p-4 space-y-5 z-50"
+          >
+            <!-- Adults -->
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="font-medium">Adults</p>
+                <p class="text-xs text-gray-500">12+ yrs</p>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  (click)="adults = adults > 1 ? adults - 1 : 1"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">remove</span>
+                </button>
+
+                <span class="w-4 text-center">{{ adults }}</span>
+
+                <button
+                  (click)="adults = adults + 1"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Children -->
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="font-medium">Children</p>
+                <p class="text-xs text-gray-500">2-12 yrs</p>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  (click)="children = children > 0 ? children - 1 : 0"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">remove</span>
+                </button>
+
+                <span class="w-4 text-center">{{ children }}</span>
+
+                <button
+                  (click)="children = children + 1"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Infants -->
+            <div class="flex justify-between items-center">
+              <div>
+                <p class="font-medium">Infants</p>
+                <p class="text-xs text-gray-500">Below 2 yrs</p>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button
+                  (click)="infants = infants > 0 ? infants - 1 : 0"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">remove</span>
+                </button>
+
+                <span class="w-4 text-center">{{ infants }}</span>
+
+                <button
+                  (click)="infants = infants + 1"
+                  class="w-8 h-8 flex items-center justify-center border border-blue-500 rounded-full text-blue-500"
+                >
+                  <span class="material-icons text-sm">add</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Cabin Class -->
+            <div class="pt-3">
+              <div class="flex flex-wrap gap-2">
+                <button
+                  class="px-3 py-1 border rounded-full text-sm"
+                  [ngClass]="
+                    cabin === 'economy' ? 'border-black border-2 bg-gray-200' : 'border-gray-300'
+                  "
+                  (click)="cabin = 'economy'"
+                >
+                  Economy
+                </button>
+
+                <button
+                  class="px-3 py-1 border rounded-full text-sm"
+                  [ngClass]="
+                    cabin === 'premium' ? 'border-black border-2 bg-gray-200' : 'border-gray-300'
+                  "
+                  (click)="cabin = 'premium'"
+                >
+                  Premium Economy
+                </button>
+
+                <button
+                  class="px-3 py-1 border rounded-full text-sm"
+                  [ngClass]="
+                    cabin === 'business' ? 'border-black border-2 bg-gray-200' : 'border-gray-300'
+                  "
+                  (click)="cabin = 'business'"
+                >
+                  Business
+                </button>
+
+                <button
+                  class="px-3 py-1 border rounded-full text-sm"
+                  [ngClass]="
+                    cabin === 'first' ? 'border-black border-2 bg-gray-200' : 'border-gray-300'
+                  "
+                  (click)="cabin = 'first'"
+                >
+                  First Class
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <!-- Airport Inputs -->
+      <div class="flex">
+        <!-- From -->
+        <div
+          (click)="openAirportDropdown($event, 'from')"
+          class="flex items-center gap-3 border border-gray-300 rounded-l-lg px-4 py-3 w-1/2 cursor-pointer"
+        >
+          <span>✈️</span>
+
+          <input
+            type="text"
+            [value]="fromAirport ? fromAirport.name : ''"
+            placeholder="Where from?"
+            class="w-full outline-none placeholder:text-gray-400 cursor-pointer"
+            readonly
+          />
+        </div>
+
+        <!-- To -->
+        <div
+          (click)="openAirportDropdown($event, 'to')"
+          class="flex items-center gap-3 border-t border-b border-r border-gray-300 rounded-r-lg px-4 py-3 w-1/2 cursor-pointer"
+        >
+          <span>✈️</span>
+
+          <input
+            type="text"
+            [value]="toAirport ? toAirport.name : ''"
+            placeholder="Where to?"
+            class="w-full outline-none placeholder:text-gray-400 cursor-pointer"
+            readonly
+          />
+        </div>
+      </div>
+
+      <!-- Airport Dropdown -->
+      <div
+        *ngIf="airportDropdownOpen"
+        class="absolute top-full mt-2 w-1/2 bg-white rounded-xl shadow-xl border border-gray-200 z-50 max-h-72 overflow-y-auto"
+        [ngClass]="{
+          'left-0': activeAirportField === 'from',
+          'left-1/2': activeAirportField === 'to'
+        }"
+      >
+        <div
+          *ngFor="let airport of airports"
+          (click)="selectAirport(airport)"
+          class="flex items-center gap-3 px-4 py-3 cursor-pointer group hover:bg-gray-300"
+        >
+          <!-- Airport Code -->
+          <span
+            class="text-xs text-gray-600 bg-gray-200 px-2 py-1 rounded-sm group-hover:bg-black group-hover:text-white"
+          >
+            {{ airport.code }}
+          </span>
+
+          <!-- Airport Name -->
+          <span class="text-sm text-black truncate overflow-hidden whitespace-nowrap">
+            {{ airport.name }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="relative">
+      <div class="flex">
+        <div
+          (click)="openDatePicker($event, 'departure')"
+          class="flex items-center gap-3 border border-gray-300 rounded-l-lg px-4 py-3 w-1/2 cursor-pointer"
+        >
+          <span>📅</span>
+          <input
+            type="text"
+            [value]="departureDate ? (departureDate | date : 'dd MMM, yyyy') : ''"
+            placeholder="Departure date"
+            class="w-full outline-none placeholder:text-gray-400 cursor-pointer"
+            readonly
+          />
+        </div>
+
+        <div
+          (click)="openDatePicker($event, 'return')"
+          class="flex items-center border-t border-b border-r border-gray-300 rounded-r-lg px-4 py-3 w-1/2 cursor-pointer"
+        >
+          <input
+            type="text"
+            [value]="returnDate ? (returnDate | date : 'dd MMM, yyyy') : ''"
+            placeholder="Return"
+            class="w-full outline-none placeholder:text-gray-400 cursor-pointer"
+            readonly
+          />
+        </div>
+      </div>
+
+      <div *ngIf="datePickerOpen" class="absolute top-full left-0 mt-2 z-[60]">
+        <app-date-picker
+          (closePicker)="closeDatePicker()"
+          (dateSelected)="handleDateSelected($event)"
+        ></app-date-picker>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-3"></div>
+
+    <div class="flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox" class="sr-only peer" [(ngModel)]="nonStopOnly" />
+          <div
+            class="w-10 h-6 bg-gray-300 rounded-full peer peer-checked:bg-black transition"
+          ></div>
+          <div
+            class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full transition peer-checked:translate-x-4"
+          ></div>
+        </label>
+        <span>Non-stop flights only</span>
+      </div>
+
+      <button
+        (click)="searchFlights()"
+        class="text-white font-medium px-16 py-4 rounded-lg bg-[rgb(255,79,23)]"
+      >
+        Search flights
+      </button>
+    </div>
+  </div>
+</div>

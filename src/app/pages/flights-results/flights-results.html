@@ -1,0 +1,122 @@
+<app-nav-bar></app-nav-bar>
+<div class="pt-16">
+  <div class="border-b border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center gap-3 flex-wrap text-sm">
+      <select
+        [(ngModel)]="searchForm.tripType"
+        class="border border-gray-200 rounded-lg px-3 py-2 outline-none hover:border-black focus:border-gray-400"
+      >
+        <option value="oneway">One way</option>
+        <option value="round">Round trip</option>
+      </select>
+
+      <div
+        class="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer hover:border-black transition-colors"
+      >
+        {{ formatPlace(searchForm.origin) }}
+      </div>
+
+      <span class="material-icons text-orange-500 cursor-pointer">swap_horiz</span>
+
+      <div
+        class="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer hover:border-black transition-colors"
+      >
+        {{ formatPlace(searchForm.destination) }}
+      </div>
+
+      <div
+        class="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer hover:border-black transition-colors"
+      >
+        {{ formatDisplayDate(searchForm.depart_date) }}
+      </div>
+
+      <div
+        class="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer hover:border-black transition-colors"
+      >
+        {{ searchForm.return_date ? formatDisplayDate(searchForm.return_date) : 'Return' }}
+      </div>
+
+      <div
+        class="border border-gray-200 rounded-lg px-4 py-2 cursor-pointer hover:border-black transition-colors"
+      >
+        {{ passengerText() }}
+      </div>
+
+      <button
+        (click)="updateSearch()"
+        class="bg-black text-white px-8 py-2 rounded-lg hover:bg-gray-800 transition-colors font-medium"
+      >
+        Search
+      </button>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-6 mt-6 flex gap-6">
+    <app-flight-filters
+      class="w-[30%] sticky top-24 self-start"
+      [flights]="searchResults"
+      [origin]="searchForm.origin"
+      [destination]="searchForm.destination"
+      (filtersChanged)="handleFilteredFlights($event)"
+    >
+    </app-flight-filters>
+
+    <!-- RESULTS -->
+    <div class="w-[70%] flex flex-col gap-3">
+      <!-- HEADER -->
+      <div class="bg-gray-100 px-6 py-2 mb-2 flex items-center text-xs text-gray-600 font-medium">
+        <!-- Airline -->
+        <div class="w-[22%]">Airline</div>
+
+        <!-- Departure -->
+        <div class="w-[14%] text-center">Departure</div>
+
+        <!-- Duration -->
+        <div class="w-[18%] text-center">Duration</div>
+
+        <!-- Arrival -->
+        <div class="w-[14%] text-center">Arrival</div>
+
+        <!-- Price -->
+        <div class="w-[16%] text-right pr-6">Price</div>
+
+        <!-- Empty space for Book button -->
+        <div class="w-[16%]"></div>
+      </div>
+
+      <!-- EMPTY PLACEHOLDER -->
+      <div
+        *ngIf="filteredFlights.length === 0"
+        class="flex flex-col items-center justify-center text-center py-20"
+      >
+        <span class="material-icons text-6xl text-gray-300 mb-4"> report_problem </span>
+
+        <h2 class="text-xl font-semibold mb-2">
+          No flights found for {{ searchForm.fromCode }} → {{ searchForm.toCode }}
+        </h2>
+
+        <p class="text-sm text-gray-500 mb-6">Modify the filtering criteria</p>
+
+        <button
+          (click)="resetFilters()"
+          class="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition"
+        >
+          Reset filters
+        </button>
+      </div>
+
+      <!-- CARDS -->
+      <app-flight-card
+        *ngFor="let flight of filteredFlights"
+        [flight]="flight"
+        (flightDetails)="openFlightDetails($event)"
+      >
+      </app-flight-card>
+    </div>
+  </div>
+</div>
+<app-flight-details-panel
+  *ngIf="selectedFlight"
+  [flight]="selectedFlight"
+  (close)="closeFlightDetails()"
+>
+</app-flight-details-panel>

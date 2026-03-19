@@ -1,0 +1,63 @@
+<div
+  class="bg-white border border-gray-200 rounded-lg px-6 py-6 flex items-center justify-between hover:shadow-sm transition"
+>
+  <!-- LEFT -->
+  <div class="flex items-center gap-3 min-w-[160px]">
+    <!-- AIRLINE LOGO -->
+    <img [src]="getAirlineLogo()" [alt]="flight.airline" class="w-6 h-6 object-contain mt-[2px]" />
+    <div>
+      <div class="text-sm">
+        {{ flight.airline }}
+      </div>
+
+      <div class="text-xs text-gray-500">
+        {{ flight.flightNumber }}
+      </div>
+
+      <div
+        class="text-xs text-blue-600 font-semibold cursor-pointer hover:underline"
+        (click)="showDetails()"
+      >
+        Flight Details
+      </div>
+    </div>
+  </div>
+
+  <!-- FLIGHT TIMES -->
+  <div class="flex items-center gap-8">
+    <!-- Departure -->
+    <div class="text-lg">
+      {{ getDepartureTime() }}
+    </div>
+
+    <!-- Duration -->
+    <div class="text-center text-sm text-gray-500">
+      <div>{{ getDuration() }}</div>
+
+      <div class="border-t border-gray-300 w-12 mx-auto my-1"></div>
+
+      <div class="text-xs">
+        {{ getStopsText() }}
+      </div>
+    </div>
+
+    <!-- Arrival -->
+    <div class="text-lg">
+      {{ getArrivalTime() }}
+    </div>
+  </div>
+
+  <!-- PRICE -->
+  <div class="flex items-center gap-5 min-w-[160px] justify-end">
+    <div class="text-lg">
+      ₹{{ flight.price }}
+      <span class="text-xs text-gray-300">/Adult</span>
+    </div>
+
+    <button
+      class="bg-[rgb(255,79,23)] hover:bg-orange-600 text-white px-12 py-2 rounded-md text-sm"
+    >
+      Book
+    </button>
+  </div>
+</div>

@@ -1,4 +1,4 @@
-# ClearTrip
+<!-- # ClearTrip
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.19.
 
@@ -56,4 +56,128 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 
 ## Additional Resources
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page. -->
+
+# ClearTrip
+
+This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.19.
+
+---
+
+## 📌 Project Setup
+
+Install all dependencies:
+
+```bash
+npm install
+```
+
+---
+
+## 🗄️ Mock Backend using JSON Server
+
+This project uses **JSON Server** to simulate a backend API for fetching data.
+
+### Install JSON Server
+
+You can install it globally:
+
+```bash
+npm install -g json-server
+```
+
+Or install it locally (recommended):
+
+```bash
+npm install json-server
+```
+
+---
+
+### Run JSON Server
+
+Make sure you have a `db.json` file in the project root directory.
+
+If installed globally:
+
+```bash
+json-server --watch db.json --port 3000
+```
+
+If installed locally:
+
+```bash
+npx json-server --watch db.json --port 3000
+```
+
+The API will be available at:
+
+```
+http://localhost:3000/
+```
+
+> ⚠️ Important: Start JSON Server before running the Angular app.
+
+---
+
+## 🚀 Development Server
+
+Start the Angular app:
+
+```bash
+ng serve
+```
+
+Open your browser at:
+
+```
+http://localhost:4200/
+```
+
+---
+
+## ⚙️ Code Scaffolding
+
+Generate a new component:
+
+```bash
+ng generate component component-name
+```
+
+See all available options:
+
+```bash
+ng generate --help
+```
+
+---
+
+## 🏗️ Build
+
+```bash
+ng build
+```
+
+Build artifacts will be stored in the `dist/` directory.
+
+---
+
+## 🧪 Running Unit Tests
+
+```bash
+ng test
+```
+
+---
+
+## 🔍 End-to-End Tests
+
+```bash
+ng e2e
+```
+
+---
+
+## 📚 Additional Resources
+
+* [Angular CLI Documentation](https://angular.dev/tools/cli)

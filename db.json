@@ -1,0 +1,292 @@
+{
+  "flights": [
+    {
+      "id": "FL001",
+      "flightNumber": "EY1017",
+      "airline": "Etihad Airways",
+      "airlineCode": "EY",
+      "from": {
+        "city": "Chennai",
+        "airport": "Chennai Airport",
+        "iataCode": "MAA",
+        "country": "India"
+      },
+      "to": {
+        "city": "Dubai",
+        "airport": "Dubai Bus Station",
+        "iataCode": "DXB",
+        "country": "UAE"
+      },
+      "departureTime": "2026-04-10T16:05:00+05:30",
+      "arrivalTime": "2026-04-11T16:25:00+05:30",
+      "duration": "PT1H50M",
+      "price": 15033,
+      "currency": "INR",
+      "stops": 1
+    },
+    {
+      "id": "FL002",
+      "flightNumber": "EY1017",
+      "airline": "Etihad Airways",
+      "airlineCode": "EY",
+      "from": {
+        "city": "Chennai",
+        "airport": "Chennai Airport",
+        "iataCode": "MAA",
+        "country": "India"
+      },
+      "to": {
+        "city": "Dubai",
+        "airport": "Dubai Bus Station",
+        "iataCode": "DXB",
+        "country": "UAE"
+      },
+      "departureTime": "2026-04-10T16:05:00+05:30",
+      "arrivalTime": "2026-04-10T22:50:00+05:30",
+      "duration": "PT8H15M",
+      "price": 15033,
+      "currency": "INR",
+      "stops": 1
+    },
+    {
+      "id": "FL003",
+      "flightNumber": "EY1017",
+      "airline": "Etihad Airways",
+      "airlineCode": "EY",
+      "from": {
+        "city": "Chennai",
+        "airport": "Chennai Airport",
+        "iataCode": "MAA",
+        "country": "India"
+      },
+      "to": {
+        "city": "Dubai",
+        "airport": "Dubai Bus Station",
+        "iataCode": "DXB",
+        "country": "UAE"
+      },
+      "departureTime": "2026-04-10T16:05:00+05:30",
+      "arrivalTime": "2026-04-10T23:20:00+05:30",
+      "duration": "PT8H45M",
+      "price": 15033,
+      "currency": "INR",
+      "stops": 1
+    },
+    {
+      "id": "FL004",
+      "flightNumber": "EY1017",
+      "airline": "Etihad Airways",
+      "airlineCode": "EY",
+      "from": {
+        "city": "Chennai",
+        "airport": "Chennai Airport",
+        "iataCode": "MAA",
+        "country": "India"
+      },
+      "to": {
+        "city": "Dubai",
+        "airport": "Dubai Bus Station",
+        "iataCode": "DXB",
+        "country": "UAE"
+      },
+      "departureTime": "2026-04-10T16:05:00+05:30",
+      "arrivalTime": "2026-04-11T04:45:00+05:30",
+      "duration": "PT14H10M",
+      "price": 15033,
+      "currency": "INR",
+      "stops": 1
+    },
+    {
+      "id": "FL005",
+      "flightNumber": "EY341",
+      "airline": "Etihad Airways",
+      "airlineCode": "EY",
+      "from": {
+        "city": "Chennai",
+        "airport": "Chennai Airport",
+        "iataCode": "MAA",
+        "country": "India"
+      },
+      "to": {
+        "city": "Dubai",
+        "airport": "Dubai Bus Station",
+        "iataCode": "DXB",
+        "country": "UAE"
+      },
+      "departureTime": "2026-04-10T04:05:00+05:30",
+      "arrivalTime": "2026-04-10T11:15:00+05:30",
+      "duration": "PT8H40M",
+      "price": 15511,
+      "currency": "INR",
+      "stops": 1
+    },
+    {
+      "id": "FL006",
+      "flightNumber": "6E6168",
+      "airline": "IndiGo",
+      "airlineCode": "6E",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T21:40:00+05:30",
+      "arrivalTime": "2026-03-26T22:50:00+05:30",
+      "duration": "PT1H10M",
+      "price": 4170,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL007",
+      "flightNumber": "IX2897",
+      "airline": "Air India Express",
+      "airlineCode": "IX",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T19:15:00+05:30",
+      "arrivalTime": "2026-03-26T20:40:00+05:30",
+      "duration": "PT1H25M",
+      "price": 4174,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL008",
+      "flightNumber": "IX1605",
+      "airline": "Air India Express",
+      "airlineCode": "IX",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T20:20:00+05:30",
+      "arrivalTime": "2026-03-26T21:35:00+05:30",
+      "duration": "PT1H15M",
+      "price": 4174,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL009",
+      "flightNumber": "6E6755",
+      "airline": "IndiGo",
+      "airlineCode": "6E",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T15:30:00+05:30",
+      "arrivalTime": "2026-03-26T16:50:00+05:30",
+      "duration": "PT1H20M",
+      "price": 4590,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL010",
+      "flightNumber": "6E309",
+      "airline": "IndiGo",
+      "airlineCode": "6E",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T18:15:00+05:30",
+      "arrivalTime": "2026-03-26T19:30:00+05:30",
+      "duration": "PT1H15M",
+      "price": 5010,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL011",
+      "flightNumber": "6E6653",
+      "airline": "IndiGo",
+      "airlineCode": "6E",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T13:10:00+05:30",
+      "arrivalTime": "2026-03-26T14:35:00+05:30",
+      "duration": "PT1H25M",
+      "price": 5010,
+      "currency": "INR",
+      "stops": 0
+    },
+    {
+      "id": "FL012",
+      "flightNumber": "AI2610",
+      "airline": "Air India",
+      "airlineCode": "AI",
+      "from": {
+        "city": "Bengaluru",
+        "airport": "Kempegowda International Airport",
+        "iataCode": "BLR",
+        "country": "India"
+      },
+      "to": {
+        "city": "Goa",
+        "airport": "Dabolim Airport",
+        "iataCode": "GOI",
+        "country": "India"
+      },
+      "departureTime": "2026-03-26T19:00:00+05:30",
+      "arrivalTime": "2026-03-27T06:20:00+05:30",
+      "duration": "PT11H20M",
+      "price": 8022,
+      "currency": "INR",
+      "stops": 1
+    }
+  ]
+}

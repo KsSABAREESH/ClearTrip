@@ -1,0 +1,38 @@
+<div class="fixed top-0 left-0 w-full z-50 bg-white shadow-sm">
+  <nav class="w-full border-b border-gray-200 bg-white">
+    <div class="max-w-7xl mx-auto py-3 flex items-center justify-between">
+      <!-- Left Side -->
+      <div class="flex items-center gap-2">
+        <img src="Logo.png" alt="logo" class="h-5" />
+        <span class="text-xs text-gray-500">| A <i class="font-semibold">Flipkart </i>Company</span>
+      </div>
+
+      <!-- Desktop Menu -->
+      <ul class="hidden md:flex items-center gap-10 text-sm font-large">
+        <li class="cursor-pointer hover:text-blue-600">Offers</li>
+        <li class="cursor-pointer hover:text-blue-600">Business</li>
+        <li class="cursor-pointer hover:text-blue-600">My Trips</li>
+        <li class="cursor-pointer hover:text-blue-600">Support</li>
+        <li>
+          <button class="border px-12 py-2 rounded-md hover:bg-gray-100">Log in</button>
+        </li>
+      </ul>
+
+      <!-- Mobile Hamburger -->
+      <button class="md:hidden text-2xl" (click)="toggleMenu()">☰</button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div *ngIf="menuOpen" class="md:hidden px-6 pb-4">
+      <ul class="flex flex-col gap-4 text-sm font-medium">
+        <li>Offers</li>
+        <li>Business</li>
+        <li>My Trips</li>
+        <li>Support</li>
+        <li>
+          <button class="border px-4 py-1 rounded-md w-fit">Login</button>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</div>

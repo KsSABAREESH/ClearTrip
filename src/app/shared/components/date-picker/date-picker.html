@@ -1,0 +1,87 @@
+<div class="bg-white rounded-xl shadow-xl p-4 w-[750px] max-w-full">
+  <div class="flex justify-between items-center mb-4">
+    <button
+      (click)="prevMonth()"
+      class="material-icons text-gray-500 hover:bg-gray-100 p-1 rounded-full"
+    >
+      chevron_left
+    </button>
+
+    <div class="flex gap-18 font-medium">
+      <span class="w-full text-center">
+        {{ currentMonth | date : 'MMMM yyyy' }}
+      </span>
+
+      <span class="w-full text-center">
+        {{ getNextMonth() | date : 'MMMM yyyy' }}
+      </span>
+    </div>
+
+    <button
+      (click)="nextMonth()"
+      class="material-icons text-gray-500 hover:bg-gray-100 p-1 rounded-full"
+    >
+      chevron_right
+    </button>
+  </div>
+
+  <div class="grid grid-cols-2 gap-6">
+    <div>
+      <div class="grid grid-cols-7 text-sm text-gray-500 mb-2 text-center">
+        <div *ngFor="let d of days" class="h-10 flex items-center justify-center">
+          {{ d }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 text-center gap-y-1">
+        <ng-container *ngFor="let date of getMonthDays(currentMonth)">
+          <button
+            *ngIf="date"
+            (click)="selectDate(date)"
+            [disabled]="isPast(date)"
+            class="h-10 w-10 mx-auto flex items-center justify-center rounded-lg text-sm transition-all"
+            [ngClass]="{
+              'text-gray-300 cursor-not-allowed': isPast(date),
+              'hover:bg-gray-100': !isSelected(date) && !isToday(date) && !isPast(date),
+              'bg-[rgb(51,102,204)] text-white hover:bg-[rgb(40,80,160)]':
+                isToday(date) && !isSelected(date),
+              'bg-blue-600 !text-white shadow-sm hover:bg-blue-700': isSelected(date)
+            }"
+          >
+            {{ date.getDate() }}
+          </button>
+
+          <div *ngIf="!date" class="h-10 w-10"></div>
+        </ng-container>
+      </div>
+    </div>
+
+    <div>
+      <div class="grid grid-cols-7 text-sm text-gray-500 mb-2 text-center">
+        <div *ngFor="let d of days" class="h-10 flex items-center justify-center">
+          {{ d }}
+        </div>
+      </div>
+
+      <div class="grid grid-cols-7 text-center gap-y-1">
+        <ng-container *ngFor="let date of getMonthDays(getNextMonth())">
+          <button
+            *ngIf="date"
+            (click)="selectDate(date)"
+            class="h-10 w-10 mx-auto flex items-center justify-center rounded-lg text-sm transition-all"
+            [ngClass]="{
+              'hover:bg-gray-100': !isSelected(date) && !isToday(date),
+              'bg-[rgb(51,102,204)] text-white hover:bg-[rgb(40,80,160)]':
+                isToday(date) && !isSelected(date),
+              'bg-blue-600 !text-white shadow-sm hover:bg-blue-700': isSelected(date)
+            }"
+          >
+            {{ date.getDate() }}
+          </button>
+
+          <div *ngIf="!date" class="h-10 w-10"></div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</div>

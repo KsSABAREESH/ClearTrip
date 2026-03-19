@@ -1,0 +1,141 @@
+<!-- FILTER SECTION -->
+<div
+  class="w-full bg-white border border-gray-200 rounded-lg p-5 space-y-5 max-h-[calc(100vh-120px)] overflow-y-auto hide-scrollbar"
+>
+  <!-- STOPS -->
+  <div class="border-b border-gray-200 pb-4">
+    <div class="flex justify-between items-center font-medium text-sm mb-3">
+      STOPS
+      <button class="text-xs text-blue-500 hover:underline" (click)="clearStops()">Clear</button>
+    </div>
+
+    <label class="flex items-center gap-3 text-[15px] mb-2 cursor-pointer">
+      <input
+        type="checkbox"
+        class="accent-black w-4 h-4"
+        [checked]="selectedStops.includes(0)"
+        (change)="toggleStops(0, $event)"
+      />
+      Non-stop
+    </label>
+
+    <label class="flex items-center gap-3 text-[15px] cursor-pointer">
+      <input
+        type="checkbox"
+        class="accent-black w-4 h-4"
+        [checked]="selectedStops.includes(1)"
+        (change)="toggleStops(1, $event)"
+      />
+      1 Stop
+    </label>
+  </div>
+
+  <!-- AIRLINES -->
+  <div class="border-b border-gray-200 pb-4">
+    <div class="flex justify-between items-center font-medium text-sm mb-3">
+      AIRLINES
+      <button class="text-xs text-blue-500 hover:underline" (click)="clearAirlines()">Clear</button>
+    </div>
+
+    <div
+      *ngFor="let airline of airlineFilters"
+      class="flex items-center gap-3 text-[15px] mb-2 cursor-pointer"
+    >
+      <input
+        type="checkbox"
+        class="accent-black w-4 h-4"
+        [checked]="selectedAirlines.includes(airline.code)"
+        (change)="toggleAirline(airline.code, $event)"
+      />
+
+      <span class="text-xs bg-gray-200 px-1.5 py-0.5 rounded font-medium">
+        {{ airline.code }}
+      </span>
+
+      {{ airline.name }}
+    </div>
+  </div>
+
+  <!-- TIMINGS -->
+  <div class="border-b border-gray-200 pb-4">
+    <div class="flex justify-between items-center font-medium text-sm mb-3">
+      TIMINGS
+      <button class="text-xs text-blue-500 hover:underline" (click)="clearTimings()">Clear</button>
+    </div>
+
+    <!-- Departure -->
+    <div class="text-sm font-medium mb-3">Taking off from {{ origin.split(' - ')[1] }}</div>
+
+    <div *ngFor="let range of timeRanges" class="mb-2">
+      <label class="flex items-center justify-between text-[15px] w-full cursor-pointer">
+        <div class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            class="accent-black w-4 h-4"
+            [checked]="selectedDepartureRanges.includes(range.key)"
+            (change)="toggleDepartureRange(range.key, $event)"
+          />
+
+          {{ range.label }}
+        </div>
+
+        <span class="text-gray-500 text-sm">
+          {{ range.display }}
+        </span>
+      </label>
+    </div>
+
+    <!-- Arrival -->
+    <div class="text-sm font-medium mt-4 mb-3">Landing in {{ destination.split(' - ')[1] }}</div>
+
+    <div *ngFor="let range of timeRanges" class="mb-2">
+      <label class="flex items-center justify-between text-[15px] w-full cursor-pointer">
+        <div class="flex items-center gap-3">
+          <input
+            type="checkbox"
+            class="accent-black w-4 h-4"
+            [checked]="selectedArrivalRanges.includes(range.key)"
+            (change)="toggleArrivalRange(range.key, $event)"
+          />
+
+          {{ range.label }}
+        </div>
+
+        <span class="text-gray-500 text-sm">
+          {{ range.display }}
+        </span>
+      </label>
+    </div>
+  </div>
+
+  <!-- INTERLINKING -->
+  <div>
+    <div class="font-medium text-sm mb-3">Popular flight routes</div>
+
+    <ul class="list-disc pl-4 text-sm text-blue-600 space-y-2">
+      <li>
+        <a routerLink="/flight-schedule/bengaluru-goa-flights" class="hover:underline">
+          Bengaluru to Goa flights
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/flight-schedule/chennai-dubai-flights" class="hover:underline">
+          Chennai to Dubai flights
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/flight-schedule/flights-from/bengaluru" class="hover:underline">
+          Flights from Bengaluru
+        </a>
+      </li>
+
+      <li>
+        <a routerLink="/flight-schedule/flights-from/chennai" class="hover:underline">
+          Flights from Chennai
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>

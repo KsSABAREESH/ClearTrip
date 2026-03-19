@@ -1,0 +1,118 @@
+<!-- overlay -->
+<div class="fixed inset-0 bg-black/30 z-40" (click)="close.emit()"></div>
+
+<!-- panel -->
+<div class="fixed right-0 top-0 h-full w-[600px] bg-white z-50 flex flex-col shadow-xl">
+  <!-- CLOSE -->
+  <div class="absolute top-4 left-4">
+    <button
+      class="material-icons text-gray-600 hover:bg-gray-100 p-1 rounded-full"
+      (click)="close.emit()"
+    >
+      close
+    </button>
+  </div>
+
+  <!-- HEADER -->
+  <div class="pt-20 px-6 pb-6">
+    <h2 class="text-2xl font-semibold">{{ flight.from.city }} → {{ flight.to.city }}</h2>
+
+    <!-- <div class="text-sm text-gray-500 mt-1">
+      One way • Economy • {{ getDuration() }} ({{ getStopsText() }})
+    </div> -->
+  </div>
+
+  <!-- DATE + ROUTE SUMMARY -->
+  <div class="bg-[#f6e9e2] px-6 py-4 flex items-center gap-3">
+  <!-- Airline logo -->
+  <img
+    [src]="getAirlineLogo()"
+    [alt]="flight.airline"
+    class="w-10 h-10 object-contain"
+  />
+
+  <div>
+    <div class="text-md font-semibold">
+      {{ getFlightDate() }}
+    </div>
+
+    <div class="text-sm">
+      {{ flight.from.city }} - {{ flight.to.city }} • {{ getDuration() }} ({{ getStopsText() }})
+    </div>
+  </div>
+</div>
+
+  <!-- TIMELINE -->
+  <div class="pl-10 pr-6 py-6 flex gap-8">
+    <!-- TIMES -->
+    <div class="flex flex-col justify-between text-lg font-semibold h-40">
+      <div>{{ getDepartureTime() }}</div>
+
+      <div class="text-sm text-gray-500 font-normal">
+        {{ getDuration() }}
+      </div>
+
+      <div>{{ getArrivalTime() }}</div>
+    </div>
+
+    <!-- LINE + DOTS -->
+    <div class="relative flex flex-col justify-between items-center h-40">
+      <!-- top dot -->
+      <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+
+      <!-- line -->
+      <div class="flex-1 w-[2px] bg-gray-300 relative">
+        <!-- plane icon -->
+        <span
+          class="material-icons absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-gray-400 text-base rotate-180 bg-white px-[2px]"
+        >
+          flight
+        </span>
+      </div>
+
+      <!-- bottom dot -->
+      <div class="w-3 h-3 bg-gray-400 rounded-full"></div>
+    </div>
+
+    <!-- AIRPORT INFO -->
+    <div class="flex flex-col justify-between flex-1 h-40">
+      <!-- departure -->
+      <div>
+        <div class="font-semibold">{{ flight.from.city }} ({{ flight.from.iataCode }})</div>
+
+        <div class="text-sm text-gray-500">
+          {{ flight.from.airport }}
+        </div>
+      </div>
+
+      <!-- airline -->
+      <div class="text-sm text-gray-600">{{ flight.airline }} • {{ flight.flightNumber }}</div>
+
+      <!-- arrival -->
+      <div>
+        <div class="font-semibold">{{ flight.to.city }} ({{ flight.to.iataCode }})</div>
+
+        <div class="text-sm text-gray-500">
+          {{ flight.to.airport }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICE BAR -->
+  <div
+    class="mt-auto px-6 py-5 flex items-center justify-between shadow-[0_-6px_12px_rgba(0,0,0,0.08)]"
+  >
+    <div>
+      <div class="text-2xl font-semibold">₹{{ flight.price }}</div>
+
+      <div class="text-xs text-gray-500">per adult</div>
+    </div>
+
+    <button
+      class="bg-[rgb(255,79,23)] hover:bg-orange-600 text-white px-14 py-3 rounded-md font-medium"
+    >
+      Book
+    </button>
+  </div>
+</div>
